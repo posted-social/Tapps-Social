@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tapps — Link-in-Bio Profiles That Convert | by Posted Social</title>
+<meta name="description" content="Tapps profiles replace generic link-in-bio tools with branded, conversion-optimized landing pages built for social media clients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --black:      #0a0a0a;
+    --dark:       #111111;
+    --card:       #181818;
+    --border:     #2a2a2a;
+    --gray:       #777777;
+    --light-gray: #aaaaaa;
+    --white:      #f5f5f5;
+    --yellow:     #ffd100;
+    --yellow-dim: rgba(255,209,0,0.12);
+    --yellow-glow:rgba(255,209,0,0.06);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Outfit', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── UTILITY ── */
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .yellow { color: var(--yellow); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 0;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(10,10,10,0.7);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--yellow); }
+
+  .nav-cta {
+    display: inline-block;
+    padding: 10px 24px;
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(255,209,0,0.25);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 140px 28px 100px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,209,0,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    font-weight: 600;
+    background: var(--yellow-dim);
+    padding: 6px 16px;
+    border-radius: 30px;
+    margin-bottom: 32px;
+    border: 1px solid rgba(255,209,0,0.15);
+  }
+
+  .hero-headline {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    max-width: 800px;
+    text-wrap: balance;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.2vw, 20px);
+    color: var(--light-gray);
+    line-height: 1.6;
+    max-width: 540px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 16px 40px;
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 24px rgba(255,209,0,0.2);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(255,209,0,0.3);
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 16px 40px;
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--gray);
+    background: rgba(255,255,255,0.03);
+  }
+
+  /* ── SECTION COMMON ── */
+  section {
+    padding: 100px 0;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .section-headline {
+    font-size: clamp(30px, 4.5vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+    text-wrap: balance;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--light-gray);
+    line-height: 1.6;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ── PROBLEM / SOLUTION ── */
+  .problem {
+    border-top: 1px solid var(--border);
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .problem-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .problem-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .problem-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--yellow-dim);
+    border: 1px solid rgba(255,209,0,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .problem-text h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .problem-text p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .mockup-frame {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mockup-frame::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 60% 40%, var(--yellow-glow) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .mockup-phone {
+    width: 220px;
+    height: 440px;
+    background: var(--dark);
+    border: 2px solid var(--border);
+    border-radius: 32px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .mockup-notch {
+    width: 100px;
+    height: 24px;
+    background: var(--black);
+    border-radius: 0 0 16px 16px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .mockup-content {
+    padding: 16px 20px;
+  }
+
+  .mockup-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--yellow-dim);
+    border: 2px solid var(--yellow);
+    margin: 0 auto 10px;
+  }
+
+  .mockup-name {
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .mockup-tag {
+    font-size: 9px;
+    color: var(--gray);
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .mockup-btn {
+    width: 100%;
+    height: 36px;
+    background: var(--yellow);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    opacity: 0.9;
+  }
+
+  .mockup-link {
+    width: 100%;
+    height: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+
+  /* ── FEATURES ── */
+  .features {
+    border-top: 1px solid var(--border);
+  }
+
+  .features-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .features-header .section-sub {
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 24px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .feature-card:hover {
+    border-color: rgba(255,209,0,0.2);
+    transform: translateY(-4px);
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--yellow-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .feature-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    border-top: 1px solid var(--border);
+  }
+
+  .how-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .how-header .section-sub {
+    margin: 0 auto;
+  }
+
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+  }
+
+  .how-step {
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .step-number {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--black);
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 20px rgba(255,209,0,0.2);
+  }
+
+  .how-step h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .how-step p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 120px 0;
+    position: relative;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,209,0,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .final-cta .section-headline {
+    max-width: 700px;
+    margin: 0 auto 20px;
+  }
+
+  .final-cta .section-sub {
+    margin: 0 auto 40px;
+    max-width: 480px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .footer-logo span { color: var(--yellow); }
+
+  .footer-posted {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    perspective: 400px;
+  }
+
+  .footer-posted-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray);
+  }
+
+  .footer-posted-highlight { color: var(--yellow); }
+
+  .footer-posted-logo {
+    height: 16px;
+    width: auto;
+    display: block;
+    opacity: 0;
+    transform: rotateY(-90deg);
+    transform-origin: center;
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .footer-posted:hover .footer-posted-logo {
+    opacity: 1;
+    transform: rotateY(0deg);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* stagger children */
+  .stagger > .reveal:nth-child(1) { transition-delay: 0s; }
+  .stagger > .reveal:nth-child(2) { transition-delay: 0.08s; }
+  .stagger > .reveal:nth-child(3) { transition-delay: 0.16s; }
+  .stagger > .reveal:nth-child(4) { transition-delay: 0.24s; }
+
+  /* hero entrance */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-anim {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  .ha1 { animation-delay: 0.1s; }
+  .ha2 { animation-delay: 0.2s; }
+  .ha3 { animation-delay: 0.35s; }
+  .ha4 { animation-delay: 0.5s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .problem-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .how-steps {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .hero { padding: 120px 20px 80px; }
+    section { padding: 70px 0; }
+
+    .footer-inner {
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-headline { letter-spacing: -1px; }
+    .nav-inner { padding: 0 6px; }
+    .container { padding: 0 18px; }
+    .hero-cta-group { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-ghost { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">tapps<span>.</span></a>
+    <a href="https://posted-social.com" target="_blank" rel="noopener" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow hero-anim ha1">By Posted Social</div>
+    <h1 class="hero-headline hero-anim ha2">Your link-in-bio<br>should <span class="yellow">convert.</span></h1>
+    <p class="hero-sub hero-anim ha3">Tapps replaces generic link-in-bio tools with branded, conversion-optimized profiles built to turn followers into customers.</p>
+    <div class="hero-cta-group hero-anim ha4">
+      <a href="https://posted-social.com" target="_blank" rel="noopener" class="btn-primary">Get Your Tapps Profile →</a>
+      <a href="#how" class="btn-ghost">See How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM / SOLUTION -->
+<section class="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div>
+        <div class="section-eyebrow reveal">The Problem</div>
+        <h2 class="section-headline reveal">Linktree won't grow your business.</h2>
+        <p class="section-sub reveal" style="margin-bottom:40px;">Generic link-in-bio tools dump visitors onto a list of links with zero strategy, no branding, and no reason to take action. Your social traffic deserves better.</p>
+        <ul class="problem-list stagger">
+          <li class="problem-item reveal">
+            <div class="problem-icon">🎯</div>
+            <div class="problem-text">
+              <h4>No conversion strategy</h4>
+              <p>A list of links isn't a funnel. Visitors bounce without a clear next step.</p>
+            </div>
+          </li>
+          <li class="problem-item reveal">
+            <div class="problem-icon">🎨</div>
+            <div class="problem-text">
+              <h4>Zero brand identity</h4>
+              <p>Every Linktree looks the same. Your brand gets lost in a template.</p>
+            </div>
+          </li>
+          <li class="problem-item reveal">
+            <div class="problem-icon">📊</div>
+            <div class="problem-text">
+              <h4>No social proof</h4>
+              <p>No reviews, no trust signals, no reason for a cold visitor to take action.</p>
+            </div>
+          </li>
+          <li class="problem-item reveal">
+            <div class="problem-icon">📱</div>
+            <div class="problem-text">
+              <h4>Not built for mobile</h4>
+              <p>Social traffic is 90%+ mobile. Generic tools aren't optimized for thumb-first browsing.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="mockup-frame">
+          <div class="mockup-phone">
+            <div class="mockup-notch"></div>
+            <div class="mockup-content">
+              <div class="mockup-avatar"></div>
+              <div class="mockup-name">Your Brand</div>
+              <div class="mockup-tag">Your tagline goes here</div>
+              <div class="mockup-btn"></div>
+              <div class="mockup-link"></div>
+              <div class="mockup-link"></div>
+              <div class="mockup-link"></div>
+              <div class="mockup-link" style="opacity:0.5;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-eyebrow reveal">What You Get</div>
+      <h2 class="section-headline reveal">A profile built to <span class="yellow">perform.</span></h2>
+      <p class="section-sub reveal">Every Tapps profile is custom-designed, hand-coded, and optimized for one thing: turning social traffic into leads and customers.</p>
+    </div>
+    <div class="features-grid stagger">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🖌️</div>
+        <h3>Custom Branded Design</h3>
+        <p>Your colors, your logo, your fonts. No templates. Every profile is designed from scratch to match your brand.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">⭐</div>
+        <h3>Built-In Social Proof</h3>
+        <p>Google reviews, testimonials, and trust signals baked right into the page — so cold visitors convert faster.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎯</div>
+        <h3>Conversion-First CTAs</h3>
+        <p>Strategic calls-to-action, not just a list of links. Every element is placed to guide visitors toward booking or buying.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">⚡</div>
+        <h3>Lightning Fast</h3>
+        <p>Hand-coded HTML & CSS. No bloated page builders, no third-party scripts. Sub-second load times on any device.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📱</div>
+        <h3>Mobile-First</h3>
+        <p>Designed for thumbs. Your social traffic is mobile — your profile should be too.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔗</div>
+        <h3>Your Domain</h3>
+        <p>Hosted on your custom subdomain. No "linktr.ee" in your bio — just your brand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="how-header">
+      <div class="section-eyebrow reveal">How It Works</div>
+      <h2 class="section-headline reveal">Live in days, <span class="yellow">not weeks.</span></h2>
+      <p class="section-sub reveal">We handle everything. You just point your bio link and watch conversions climb.</p>
+    </div>
+    <div class="how-steps stagger">
+      <div class="how-step reveal">
+        <div class="step-number">1</div>
+        <h3>Share Your Brand</h3>
+        <p>Send us your logo, colors, links, and goals. We'll handle the rest.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-number">2</div>
+        <h3>We Build It</h3>
+        <p>Our team designs and codes your Tapps profile from scratch — optimized for your audience.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-number">3</div>
+        <h3>Go Live</h3>
+        <p>Drop the link in your bio and start converting followers into customers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="section-eyebrow reveal">Ready?</div>
+    <h2 class="section-headline reveal">Stop losing traffic to a<br><span class="yellow">link list.</span></h2>
+    <p class="section-sub reveal">Get a Tapps profile built by the team at Posted Social — and turn your bio link into your best-performing marketing asset.</p>
+    <div class="reveal">
+      <a href="https://posted-social.com" target="_blank" rel="noopener" class="btn-primary">Get Your Tapps Profile →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <a href="#" class="footer-logo">tapps<span>.</span></a>
+    <a href="https://posted-social.com" target="_blank" rel="noopener" class="footer-posted">
+      <span class="footer-posted-text">We'll Keep You <span class="footer-posted-highlight">Posted</span></span>
+      <img src="https://assets.cdn.filesafe.space/HWLkcDtPFyefiPQ26HGp/media/68d1654ecc2a7974dd9cd68b.png" alt="Posted Social" class="footer-posted-logo">
+    </a>
+    <div class="footer-copy">&copy; 2026 Posted Social. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
